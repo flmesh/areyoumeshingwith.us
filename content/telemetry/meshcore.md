@@ -13,3 +13,6 @@ date: 2025-02-27T23:16:40+00:00
 
 - #### [MeshMapper](https://meshmapper.net)
   Regional coverage mapping and wardrive collection.
+
+- #### [MeshOMatic](https://meshomatic.net)
+  Coverage planning, a live network view, and mesh chat in the browser.
