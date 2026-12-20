@@ -119,3 +119,64 @@ ver
 
 - `get radio` returns `910.525,62.5,7,5`
 - `ver` reports the firmware version, so you can confirm the node is running the one you intended
+
+## MQTT observers
+
+{{< notice note "Not live yet" >}}
+The Florida Mesh MQTT server does not accept MeshCore traffic yet. The settings below take effect once it does.
+{{< /notice >}}
+
+An observer uplinks every MeshCore packet it hears to the Florida Mesh MQTT server. Observer traffic feeds the [MeshCore Analyzer](https://analyzer.areyoumeshingwith.us).
+
+| Setting | Value |
+|---|---|
+| Server | `mqtt.areyoumeshingwith.us` |
+| Port | `8883`, TLS |
+| Login | Token signed by the observer's own key, audience `mqtt.areyoumeshingwith.us`. No account request is needed. |
+| IATA | Code of the nearest airport, for example `SRQ` |
+| Topics | `meshcore/<IATA>/<public key>/packets` and `/status`, the observer tools' defaults |
+
+An observer can publish only under its own public key.
+
+### meshcoretomqtt
+
+```shell {linenos=false}
+MCTOMQTT_IATA=SRQ
+MCTOMQTT_MQTT1_ENABLED=true
+MCTOMQTT_MQTT1_SERVER=mqtt.areyoumeshingwith.us
+MCTOMQTT_MQTT1_PORT=8883
+MCTOMQTT_MQTT1_TRANSPORT=tcp
+MCTOMQTT_MQTT1_USE_TLS=true
+MCTOMQTT_MQTT1_USE_AUTH_TOKEN=true
+MCTOMQTT_MQTT1_TOKEN_AUDIENCE=mqtt.areyoumeshingwith.us
+```
+
+Use the next free `MQTT` number if broker 1 is already in use.
+
+### meshcore-packet-capture
+
+```toml {linenos=false}
+[general]
+iata = "SRQ"
+
+[[broker]]
+name = "florida-mesh"
+enabled = true
+server = "mqtt.areyoumeshingwith.us"
+port = 8883
+transport = "tcp"
+
+[broker.tls]
+enabled = true
+verify = true
+
+[broker.auth]
+method = "token"
+audience = "mqtt.areyoumeshingwith.us"
+```
+
+### Conduit
+
+Add a custom MQTT slot with the server, port, TLS and token audience above.
+
+<!-- TODO before merge: confirm port and transport on the live server (meshcore-auth's README says 8883 TCP with TLS; WebSockets on 443 would match most observer presets), and the Conduit field names. -->
