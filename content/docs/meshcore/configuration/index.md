@@ -119,3 +119,18 @@ ver
 
 - `get radio` returns `910.525,62.5,7,5`
 - `ver` reports the firmware version, so you can confirm the node is running the one you intended
+
+## MQTT observers
+
+{{< notice note "Not live yet" >}}
+The Florida Mesh MQTT server does not accept MeshCore traffic yet. This section is a placeholder until it does.
+{{< /notice >}}
+
+An observer uplinks every MeshCore packet it hears to the Florida Mesh MQTT server. Observer traffic feeds the [MeshCore Analyzer](https://analyzer.areyoumeshingwith.us).
+
+- Server: `mqtt.areyoumeshingwith.us`
+- Topic: `meshcore/<IATA>/<public key>/`, where `<IATA>` is the code of the nearest airport, for example `SRQ`
+- Login: a token signed by the observer's own key. No account request is needed, and an observer can publish only under its own public key.
+
+<!-- TODO before merge: port and TLS, token audience, and client setup steps (meshcoretomqtt, Conduit), once the MeshCore authenticator (flmesh/emqx#35) is live on the server. -->
+
