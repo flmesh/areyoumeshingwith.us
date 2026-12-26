@@ -1,5 +1,7 @@
 ---
 title: Docs
+aliases:
+  - /telemetry/
 menu:
   main:
     identifier: docs

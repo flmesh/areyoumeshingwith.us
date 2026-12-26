@@ -1,6 +1,14 @@
 ---
 title: MeshCore Telemetry
-type: docs
+linkTitle: Telemetry Tools
+description: Packet analysis and coverage mapping.
+nav_weight: 5
+nav_icon:
+  vendor: font-awesome-solid
+  name: tachograph-digital
+  color: teal
+aliases:
+  - /telemetry/meshcore/
 date: 2025-02-27T23:16:40+00:00
 ---
 
