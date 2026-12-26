@@ -45,7 +45,7 @@ ESP32 (developed by Espressif Systems) is a versatile microcontroller platform t
 
 - Typically has 4-16 MB of flash storage and 512 KB of RAM. which allows for larger tables and directories to be kept in memory.
 
-- Power usage is fairly high when used on Meshtastic (cores are always active). On Meshcore as a client the power usage is more manageable. (Meshcore client mode disables the TX of the radio, which helps a lot on power savings)
+- Power usage is fairly high when used on Meshtastic (cores are always active). On Meshcore as a client the power usage is more manageable. (A Meshcore client does not relay traffic for other nodes, which helps a lot on power savings)
 
 - Due to the onboard WiFi these boards make for an easy and cheap MQTT feeder node
 
@@ -64,9 +64,9 @@ ESP32 (developed by Espressif Systems) is a versatile microcontroller platform t
 
 ### NRF52
 NRF52 devices (developed by Nordic Semiconductor) are another versatile microcontroller platform that while a little more difficult to program, does have the advantage of far better efficiency then ESP32 devices for battery powered and solar operations. 
-- Runs a single core coretex CPU
+- Runs a single core Cortex-M4F CPU
 - Doesn't have WiFi but does carry Bluetooth low energy 5.0
-- Memory is far smaller than ESP32, usually averaging around 256 KB to 1 MB of flash and 64 KB of RAM
+- Memory is smaller than ESP32. The nRF52840 used on most boards has 1 MB of flash and 256 KB of RAM
 - Uses a Bootloader and needs to be mounted like a portable storage device to be able to have new firmware added on. This allows firmware to be remotely uploaded to the device via BT. But if the bootloader becomes corrupted due to flakey power supplies or other issues it will require reformatting of the MBR (master boot record). 
 - Can run for multiple days at a high duty cycle off of a single 18650 battery cell.
 {{< figure src="RAK4631.webp" alt="RAK 4631" width="30%" class="d-block mx-auto" >}} 
@@ -82,9 +82,9 @@ NRF52 devices (developed by Nordic Semiconductor) are another versatile microcon
 
 ### Linux / Python
 Linux based systems are far more advanced then regular development boards, requiring a basic knowledge of linux and commandline But also doesn't limit you to any preset boards or systems. It also gives the very strong advantage of updating and building in place while not replacing the whole or part of the operating system like ESP32 or NRF52 boards do. This is a crucial advantage on infrastructure sites that are hard to get too or would require a climber to go up and correct the system. 
-- Can be built on any operating system that can use python
+- Meshtastic runs as the native `meshtasticd` program on Linux. Meshcore repeater software such as openHop runs on Python
 - Is power efficient when running on low power boards
-- Doesn't need firmware updates but updates in place using `sudo apt update`
+- Doesn't need firmware updates but updates in place using `sudo apt update && sudo apt upgrade`
 - Has higher storage and ram limits, removing the need for database entry limits.
 
 {{< figure src="PORTDUINO.webp" alt="Portdunio" width="30%" class="d-block mx-auto" >}}
