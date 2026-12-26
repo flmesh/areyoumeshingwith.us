@@ -24,8 +24,8 @@
     Getting started with Meshtastic is straightforward:
     
     1. **Get compatible hardware** - Purchase a LoRa-capable device such as a T-Beam, LilyGO T-Echo, or RAK WisBlock.
-    2. **Flash the firmware** - Use the web flasher at [meshtastic.org/docs/software/android/flasher](https://meshtastic.org/docs/software/android/flasher/) or the mobile app.
-    3. **Configure your radio** - Set your region, frequency, and channel settings to match your local mesh network (for Florida Mesh, see our regional settings).
+    2. **Flash the firmware** - Use the web flasher at [flasher.meshtastic.org](https://flasher.meshtastic.org/) or the mobile app.
+    3. **Configure your radio** - Set your region, frequency, and channel settings to match your local mesh network (for Florida Mesh, see our [regional settings](/docs/meshtastic/regional-lora-settings/)). On firmware 2.8 and newer, [check the preset](/docs/meshtastic/configuration/#firmware) after setting the region.
     4. **Install the app** - Download the Meshtastic app for Android or iOS, or use the web client.
     5. **Connect and test** - Pair your device via Bluetooth and send a test message to verify it's working.
     6. **Join the community** - Connect with other operators in your area for tips and support.
@@ -51,7 +51,7 @@
 
     - **Mute the conversation.** Select the channel in the message list, then **Mute notifications**: 8 hours, 1 week, or always.
     - **Disable notifications for the app** in your phone's settings.
-    - **Remove the channel** in the app's channel settings, freeing the slot. Rejoin later with the name and key above.
+    - **Remove the channel** in the app's channel settings, freeing the slot. Rejoin later with the name and key listed under [Channels](/docs/meshtastic/configuration/#channels).
 
 - question: "Can I publish under a different root topic?"
   id: "publish-under-different-topic"

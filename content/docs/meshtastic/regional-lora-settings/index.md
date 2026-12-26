@@ -87,7 +87,7 @@ There is no standardized alternative modes here.
 ## 🟡 Central East Florida
 
 {{< notice >}}
-As of 2026/21, Sebastian to Layton key is **MEDIUM_FAST** If your in range of the Eastern Seaboard in this region, please see the [South Florida]({{< relref "regional-lora-settings/index.md#sebastian-to-layton-key" >}}) Section below for details
+As of 2026/6/21, Sebastian to Layton key is **MEDIUM_FAST**. If you're in range of the Eastern Seaboard in this region, please see the [South Florida]({{< relref "regional-lora-settings/index.md#sebastian-to-layton-key" >}}) Section below for details
 {{< /notice >}}
 
 - LoRa: `LongFast`
@@ -100,7 +100,7 @@ As of 2026/21, Sebastian to Layton key is **MEDIUM_FAST** If your in range of th
 ### Sebastian to Layton key
 
 {{< notice >}}
-As of 2026/6/21, Sebastian to Layton key is **MEDIUM_FAST** If your in range of the Eastern Seaboard in this region, Medium_Fast is the frequency you'll want to be on.
+As of 2026/6/21, Sebastian to Layton key is **MEDIUM_FAST**. If you're in range of the Eastern Seaboard in this region, Medium_Fast is the preset you'll want to be on.
 {{< /notice >}}
 
 - LoRa: `MediumFast`

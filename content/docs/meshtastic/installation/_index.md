@@ -1,7 +1,7 @@
 ---
-title: Meshtasticd Installation Guide
-linkTitle: Meshtasticd Installation, ESP32 remote Firmware Updating
-description: Guide to install Meshtasticd on a Raspberry Pi and ESP32 Firmware Updating
+title: Meshtastic CLI Installation Guide
+linkTitle: Meshtastic CLI Installation, ESP32 remote Firmware Updating
+description: Guide to install the Meshtastic CLI on a Raspberry Pi and ESP32 Firmware Updating
 nav_weight: 4
 authors:
   - Json_18
@@ -17,7 +17,11 @@ nav_icon:
 
 ###### Thank You to Cmgamble71 on the FLorida Mesh Discord Server for putting together this guide
 Here is a step-by-step guide to get the Meshtastic CLI running on your Raspberry Pi.
-Version used, P2 Zero 2W, Raspian OS Lite-64 bit
+Version used, Pi Zero 2W, Raspberry Pi OS Lite 64-bit
+
+{{< notice note "This is not meshtasticd" >}}
+This guide installs the command-line tool that configures a node over USB. To run a node on the Pi itself with a LoRa radio attached, install [meshtasticd](https://meshtastic.org/docs/meshtasticd/installation/).
+{{< /notice >}}
 
 ## 1. Update Your System ⚙️
 
@@ -100,7 +104,12 @@ If the installation was successful, it will print the version number, something 
 You're all set! You can now connect your Meshtastic device via USB and run commands like meshtastic --nodes or meshtastic --info.
 
 ## 7. ESP32 Firmware Upgrades For Nodes Connected to a PI ✅
-You can install or upgrade meshtastic on esp32 devices using the provided scripts in each firmware zip (device-install.sh or device-update.sh).  At the time of this writing, these scripts do not correctly implement the trigger to put them in Device Firmware Update (DF) mode.  You can either put them in DFU manually (different for each device type) or manually invoke esptool with a baud rate of 1200 to trigger DFU mode from your raspberry pi.
+You can install or upgrade meshtastic on esp32 devices using the provided scripts in each firmware zip (device-install.sh or device-update.sh).  At the time of this writing, these scripts do not correctly implement the trigger to put them in Device Firmware Update (DFU) mode.  You can either put them in DFU manually (different for each device type) or manually invoke esptool with a baud rate of 1200 to trigger DFU mode from your raspberry pi.
+
+`esptool` is a separate package. Install it in the same virtual environment first:
+`Bash`
+
+`pip install -U esptool`
 
 Firmware update example, tested on StationG2:
 `Bash`
@@ -150,7 +159,7 @@ cd /tmp
 wget https://github.com/meshtastic/firmware/releases/download/v2.6.11.60ec05e/firmware-esp32s3-2.6.11.60ec05e.zip  
 unzip -d firmware-esp32s3-2.6.11.60ec05e firmware-esp32s3-2.6.11.60ec05e.zip
 cd firmware-esp32s3-2.6.11.60ec05e
-	```
+```
 
 
 Note: the example above downloads firmware to /tmp which is not persisted if the node is rebooted. If you would like to keep firmware long term for an emergency offline recovery / rollback, choose another location.  
