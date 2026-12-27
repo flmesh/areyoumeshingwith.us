@@ -47,10 +47,10 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^amplify\\\\.yml$/"
+        "/^amplify\\.yml$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\\\S+) depName=(?<depName>\\\\S+)\\\\s+[A-Z_]+_VERSION:\\\\s*(?<currentValue>[^\\\\s]+)"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[A-Z_]+_VERSION:\\s*(?<currentValue>[^\\s]+)"
       ]
     }
   ]
