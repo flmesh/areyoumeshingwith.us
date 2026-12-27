@@ -11,6 +11,9 @@ queue_rules:
       - -draft
       - "#review-threads-unresolved = 0"
     merge_conditions:
+      - or:
+          - '-files~=^(terraform/|\.terraform-version$|\.github/workflows/terraform-(plan|apply)\.yml$)'
+          - check-success=plan
       - check-success=AWS Amplify Console Web Preview
 
   - name: renovate
@@ -23,6 +26,9 @@ queue_rules:
       - -draft
       - "#review-threads-unresolved = 0"
     merge_conditions:
+      - or:
+          - '-files~=^(terraform/|\.terraform-version$|\.github/workflows/terraform-(plan|apply)\.yml$)'
+          - check-success=plan
       - check-success=AWS Amplify Console Web Preview
 
 merge_protections:
