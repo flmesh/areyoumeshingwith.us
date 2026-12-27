@@ -18,23 +18,6 @@ permissions:
   contents: read
 
 jobs:
-  generate-lock:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
-        with:
-          terraform_version: 1.17.3
-          terraform_wrapper: false
-      - name: Generate provider lock for PR
-        working-directory: terraform
-        run: |
-          terraform init -backend=false -input=false
-          echo 'BEGIN_TERRAFORM_LOCK_FILE'
-          cat .terraform.lock.hcl
-          echo 'END_TERRAFORM_LOCK_FILE'
   validate:
     uses: ugns/reusable-workflows/.github/workflows/terraform-validate.yml@de2969f975475c0011297ff6230e4489acab7a74 # v0.2.0
     with:
