@@ -7,9 +7,7 @@ queue_rules:
     batch_size: 1
     queue_conditions:
       - -author=renovate[bot]
-      - or:
-          - "#approved-reviews-by>=1"
-          - author=jbouse
+      - "#approved-reviews-by>=1"
       - -draft
       - "#review-threads-unresolved = 0"
     merge_conditions:
@@ -21,9 +19,7 @@ queue_rules:
     batch_max_wait_time: 5 minutes
     queue_conditions:
       - author=renovate[bot]
-      - or:
-          - "#approved-reviews-by>=1"
-          - author=jbouse
+      - "#approved-reviews-by>=1"
       - -draft
       - "#review-threads-unresolved = 0"
     merge_conditions:

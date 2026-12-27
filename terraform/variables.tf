@@ -18,3 +18,9 @@ variable "aliases" {
   type        = list(string)
   default     = []
 }
+
+variable "aws_profile" {
+  description = "AWS CLI profile for workload access"
+  type        = string
+  default     = "terraform-workload"
+}
