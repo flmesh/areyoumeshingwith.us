@@ -1,23 +1,46 @@
-pull_request_rules:
-  - name: Ping PR author when conflicting
-    description: Warn the pull request author when their PR are conflicting
-    conditions:
-      - conflict
-      - -closed
-    actions:
-      comment:
-        message: >
-          👋 {{author}} your PR is conflicting and needs to be updated to be
-          merged
-  - name: automatic merge for Renovate pull requests
-    conditions:
+merge_queue:
+  max_parallel_checks: 3
+
+queue_rules:
+  - name: default
+    merge_method: squash
+    batch_size: 1
+    queue_conditions:
+      - -author=renovate[bot]
+      - or:
+          - "#approved-reviews-by>=1"
+          - author=jbouse
+      - -draft
+      - "#review-threads-unresolved = 0"
+    merge_conditions:
+      - check-success=AWS Amplify Console Web Preview
+
+  - name: renovate
+    merge_method: squash
+    batch_size: 5
+    batch_max_wait_time: 5 minutes
+    queue_conditions:
       - author=renovate[bot]
-    actions:
-      merge:
-        method: rebase
-  - name: Automatic merge on approval
-    conditions:
-      - "#approved-reviews-by>=1"
-    actions:
-      merge:
-        method: rebase
+      - or:
+          - "#approved-reviews-by>=1"
+          - author=jbouse
+      - -draft
+      - "#review-threads-unresolved = 0"
+    merge_conditions:
+      - check-success=AWS Amplify Console Web Preview
+
+merge_protections:
+  - name: Enforce conventional commit
+    if:
+      - base = main
+    success_conditions:
+      - "title ~= ^(fix|feat|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\\(.+\\))?:"
+
+  - name: Do not merge outdated PRs
+    if:
+      - base = main
+    success_conditions:
+      - "#commits-behind <= 10"
+
+merge_protections_settings:
+  reporting_method: check-runs

@@ -1,0 +1,46 @@
+name: Terraform apply
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan_run_id:
+        required: true
+        type: string
+      plan_attempt:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+
+concurrency:
+  group: terraform-infrastructure
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/main' && vars.TERRAFORM_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: terraform-deploy
+    env:
+      TF_VAR_repository: ${{ github.server_url }}/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ugns/actions-configure-terraform-aws@5ea37f05a83d433157e2f5c883edaba337cc4ba1
+        with:
+          broker-role: ${{ vars.AWS_TERRAFORM_BROKER_DEPLOY_ROLE_ARN }}
+          state-role: ${{ vars.AWS_TERRAFORM_STATE_DEPLOY_ROLE_ARN }}
+          workload-role: ${{ vars.AWS_TERRAFORM_WORKLOAD_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+      - uses: ugns/reusable-workflows/actions/terraform-apply@17dd80c98124d3c536551a81d138563666f19105 # v0.3.0
+        with:
+          working-directory: terraform
+          backend-key: ${{ github.repository }}/terraform.tfstate
+          environment: terraform-deploy
+          plan-artifact-password: ${{ secrets.TERRAFORM_PLAN_ARTIFACT_PASSWORD }}
+          plan-run-id: ${{ inputs.plan_run_id }}
+          plan-attempt: ${{ inputs.plan_attempt }}

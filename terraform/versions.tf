@@ -6,12 +6,10 @@ terraform {
     }
   }
 
-  required_version = ">= 1.0"
+  required_version = ">= 1.10.0"
 }
 
 provider "aws" {
-  region = "us-east-1"
-  assume_role {
-    role_arn = var.gh_action_role
-  }
+  region  = "us-east-1"
+  profile = "terraform-workload"
 }

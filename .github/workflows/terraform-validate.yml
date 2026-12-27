@@ -1,0 +1,24 @@
+name: Terraform validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'terraform/**'
+      - '.terraform-version'
+      - '.github/workflows/terraform-validate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'terraform/**'
+      - '.terraform-version'
+      - '.github/workflows/terraform-validate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: ugns/reusable-workflows/.github/workflows/terraform-validate.yml@de2969f975475c0011297ff6230e4489acab7a74 # v0.2.0
+    with:
+      working-directory: terraform
