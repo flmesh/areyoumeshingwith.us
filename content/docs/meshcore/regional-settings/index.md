@@ -107,7 +107,7 @@ Each entry should show `F`, meaning flood allowed. On firmware older than `1.15.
 `region default <name>` sets the scope the node puts on packets it originates itself, and `region default <null>` clears it. Leave it cleared for now; see the warning above.
 
 {{< notice note "openHop repeaters" >}}
-openHop Repeater does not implement any of these. Every `region` subcommand returns `Error: Region commands not implemented`, so manage regions in the openHop Console instead. Renaming an entry there keeps its original key, so delete it and add the new name rather than editing it.
+openHop Repeater `1.1.2` and newer accept these commands when you are logged in to the repeater as admin from the MeshCore app. The Terminal in its web dashboard supports only `region default`. You can also manage regions in the dashboard under **System → Regions/Keys**. Renaming an entry there keeps its original key, so delete it and add the new name rather than editing it.
 {{< /notice >}}
 
 Application per node role is in [Node Configuration]({{< relref "/docs/meshcore/configuration/index.md" >}}).
