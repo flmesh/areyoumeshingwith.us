@@ -85,6 +85,10 @@ hb:
     - mixed-decls
     - global-builtin
     - color-functions
+  # Drop the theme's "§" heading links. They appear on hover, and on the FAQ pages each one
+  # adds a line under the question, which makes the page jump.
+  heading_sign:
+    _merge: none
 
 seo:
   favicons: # see https://hugomods.com/en/docs/seo/#favicons-module
