@@ -111,9 +111,9 @@
     
     * Kilohertz (kHz) has the prefix kilo which means thousands - so 1 kilohertz is one thousand hertz, 1,000Hz.
     
-    * Megaherts (MHz) has the prefix mega which means millions - so 1 megahertz is one million hertz - 1,000,000Hz.
+    * Megahertz (MHz) has the prefix mega which means millions - so 1 megahertz is one million hertz - 1,000,000Hz.
     
-    * Gigaherts (GHz) has the prefix giga which means trillions - so 1 gigahertz is one trillion hertz - 1,000,000,000Hz.
+    * Gigahertz (GHz) has the prefix giga which means billions - so 1 gigahertz is one billion hertz - 1,000,000,000Hz.
 
     The radio portion of the electromagnetic spectrum is broken down by the following frequency slots - sometimes called bands. 
     This is a convention used so when radio engineers and hobbyists are talking about radio they know which portion of the 
@@ -146,7 +146,7 @@
   id: "what-is-the-relationship-between-frequency-hz-and-power-db"
   category: "Radio"
   answer: |
-    The frequency is the number of cycles of the electromagnetic wave and the height of the wave. 
+    The frequency is the number of cycles of the electromagnetic wave per second, and the power is related to the height (amplitude) of the wave. 
     
     ![Relationship between decibel and frequency shown in a waveform](/florida-mesh-faq/frequency_vs_decibels_single_wave.png)
 
@@ -216,19 +216,19 @@
     out of phase of each other. The center of the two sides are fed by your feedline. This is the simplest design and easiest
     antenna to make. 
     
-    These are omni directional, they will radiate in all directions (depending on frequency and surrounding environment)
+    A vertical dipole is omnidirectional: it radiates equally in all horizontal directions and very little straight up or down (depending on frequency and surrounding environment)
     
     #### Monopole #### 
     You usually see these on handheld LoRa radios. They are end-fed and have only one element; an effective monopole requires 
     a ground plane or radial system to prevent mismatched impedance. Oftentimes with handhelds there’s not much you can do 
     about a mismatched impedance, but at home you can construct a ground plane if your antenna lacks one. These antennas are 
-    omnidirectional and will radiate uniformly in all directions when paired with a proper ground plane. The ground plane also 
+    omnidirectional and will radiate uniformly in all horizontal directions when paired with a proper ground plane. The ground plane also 
     helps optimize the signal's takeoff angle. 
     
     ####  Yagi ####
     Yagi antennas are constructed of a dipole and any number of other elements behind and in front of the dipole. The dipole 
     to which the feedline connects to is called the radiating element. The elements in front are called directors and the elements
-    behind the dipole are called the reflectors. The dipole is directional and can reduce interference by pointing the antenna 
+    behind the dipole are called the reflectors. The antenna is directional and can reduce interference by pointing the antenna 
     at the target station. The elements behind the radiating element prevents radiation from behind the antenna from being picked 
     up and elements in front narrow the beam of radiation towards the station you want to communicate with. 
     
@@ -244,7 +244,7 @@
     Every antenna has an impedance — think of it as how much "resistance" it presents to the signal trying to flow into it from your 
     radio or transmission line. Most Meshtastic/Meshcore radios use U.FL or SMA connectors which are designed around 50 ohms, and 
     antennas are designed to match that as closely as possible at their intended operating frequency. When impedance matches well, 
-    power flows into the antenna and radiates efficiently instead of bouncing back toward the source- along the outer shield of the coax.
+    power flows into the antenna and radiates efficiently instead of reflecting back down the coax toward the source.
 
     Impedance isn't fixed across frequencies — it shifts as you move away from the design frequency. Right at the antenna's "sweet spot,"
     the impedance is closest to ideal. Move off that frequency and the impedance drifts, which is why antennas work best over a certain 
@@ -302,7 +302,7 @@
     trees, and buildings. The higher the better so that it can reach across the horizon towards the radios you want to contact. 
     
     Power can only do so much at this frequency and height and distance from obstacles is your friend. Look at the cellphone towers 
-    in your area. Cellphones operate at approximately 1 to 2 watts of power, but all of the towers are either on rooftops
+    in your area. Modern cellphones transmit at up to about 0.2 watts, but all of the towers are either on rooftops
     or high up in towers above the treeline. This is because the radios in the phone are at such a high frequency that they 
     are affected by the terrestrial environment of trees, buildings, cars, and more. 
 
@@ -385,8 +385,8 @@
 
     Physical structures like buildings—especially those containing concrete, brick, and steel—introduce heavy attenuation and 
     multipath interference, causing typical urban ranges to shrink to a couple of kilometers as walls absorb and reflect the sub-GHz 
-    energy. Water molecules are potent absorbers of radio frequency waves; consequently, heavy rain, high ambient humidity, or moisture trapped 
-    inside building materials significantly degrade signal strength and increase packet loss.  
+    energy. Rain and humidity in the air have almost no direct effect at 915 MHz. Water held in wet foliage or trapped inside building 
+    materials does absorb the signal, which weakens it and increases packet loss.
 
     Meanwhile, "ducting" refers to unique propagation behaviors. Atmospheric or tropospheric ducts—frequently forming over large 
     water bodies due to temperature and vapor gradients—trap and refract radio waves along the curvature of the Earth, sometimes 

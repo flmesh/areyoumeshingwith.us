@@ -65,4 +65,4 @@ Help us expand telemetry coverage across Florida! To see your node appear in Mal
 - Gateway nodes help relay data from other nodes in your area, significantly expanding network visibility
 - This is especially valuable in areas with limited existing coverage
 
-For detailed configuration instructions, check out our [recommended node settings](https://areyoumeshingwith.us/docs/configuration/) guide.
+For detailed configuration instructions, check out our [recommended node settings](https://areyoumeshingwith.us/docs/meshtastic/configuration/) guide.

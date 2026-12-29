@@ -2,11 +2,11 @@
   id: "what-is-meshcore"                                                            
   category: "Meshcore"                                                              
   answer: |                                                                           
-    [MeshCore](https://meshcore.io/) is a LoRa mesh networking firmware built with a strong emphasis on keeping the airwaves quiet. Where Meshtastic broadcasts NodeInfo packets fairly frequently and sends telemetry on a fairly tight cadence, MeshCore intentionally sends node adverts and telemetry much less often — the whole design philosophy is to minimize unnecessary chatter so there's more room on the channel for actual messages. This shows up most clearly in how the two handle routing. Meshtastic relies on *managed flooding*: every node just rebroadcasts what it hears, which makes it a very ad-hoc, self-organizing mesh with zero setup, but it means duplicate traffic multiplies fast as the network grows. MeshCore instead behaves more like a planned, controlled network — it floods once to discover a path to a destination, then learns and reuses that route for subsequent traffic (falling back to a flood only if the path breaks). That one distinction is really the heart of the MeshCore vs. Meshtastic conversation.
+    [MeshCore](https://meshcore.io/) is a LoRa mesh networking firmware built with a strong emphasis on keeping the airwaves quiet. Where Meshtastic broadcasts NodeInfo packets fairly frequently and sends telemetry on a fairly tight cadence, MeshCore intentionally sends node adverts and telemetry much less often — the whole design philosophy is to minimize unnecessary chatter so there's more room on the channel for actual messages. This shows up most clearly in how the two handle routing. Meshtastic relies on *managed flooding* for channel messages: a node rebroadcasts what it hears unless it hears another node do so first, which makes it a very ad-hoc, self-organizing mesh with zero setup, but it means duplicate traffic multiplies fast as the network grows. Direct messages have used next-hop routing since firmware 2.6. MeshCore instead behaves more like a planned, controlled network — it floods once to discover a path to a destination, then learns and reuses that route for subsequent traffic (falling back to a flood only if the path breaks). That one distinction is really the heart of the MeshCore vs. Meshtastic conversation.
 
     A few other differences worth knowing if you're new to either:
 
-    - **Hop limits** — MeshCore supports up to 64 hops, versus Meshtastic's default of 7, which matters a lot if you're trying to build out a large or long-chain regional network rather than a small local one.
+    - **Hop limits** — MeshCore supports up to 64 hops, versus Meshtastic's maximum of 7 (the default is 3), which matters a lot if you're trying to build out a large or long-chain regional network rather than a small local one.
     - **MQTT usage** — MeshCore only uses MQTT for telemetry bridging, while Meshtastic allows MQTT to carry both telemetry *and* messages, which is more flexible but also more chatter over the internet bridge.
     - **ATAK integration** — Meshtastic has an official, actively maintained ATAK plugin for sending position and chat data (CoT) over the mesh. MeshCore has no native ATAK integration, and the devs have said it isn't really a priority fit for how the project is designed.
 
@@ -20,7 +20,7 @@
 
     They also share the same values when it comes to openness and security:
 
-    - **Open source** — both projects are fully open source, with active community development and no proprietary lock-in.
+    - **Open source** — the firmware for both is open source, with active community development. MeshCore's official mobile app is free to use but is separate from the MIT-licensed firmware.
     - **End-to-end encryption** — both encrypt messages by default (AES-based), so traffic on the mesh isn't readable by anyone without the right channel or contact key.
     - **No subscription or infrastructure required** — both let you get a basic mesh running with just a couple of cheap radios, no ongoing service fees.
     - **Cross-platform apps** — both offer companion apps (Android, iOS, web/desktop) that pair with the radio over Bluetooth or USB.
@@ -119,7 +119,7 @@
     - **Blocked Senders**: silence one node rather than the whole channel, for a single chatty bot.
     - **Message Retention**: limit how much history the app keeps.
 
-    To leave entirely, remove the channel from your channel list. Re-add it from the key or link above.
+    To leave entirely, remove the channel from your channel list. Re-add it from the key or link under [Channels](/docs/meshcore/configuration/#channels).
 
 - question: "Does my node report to the MQTT server?"
   id: "report-to-mqtt-server"

@@ -24,6 +24,10 @@ Below are configuration recommendations for optimizing your Meshtastic nodes for
 
 Flash from the [Meshtastic web flasher](https://flasher.meshtastic.org) over USB, using Chrome or Edge. The [flashing documentation](https://meshtastic.org/docs/getting-started/flashing-firmware/) covers ESP32 and nRF52/RP2040/RP2350 boards separately; the procedure differs by family. Install the serial drivers first if the board is not detected.
 
+{{< notice warning "Check the preset after setting the region" >}}
+On firmware 2.8 and newer, setting the region to United States on a new node also switches the modem preset to `LongTurbo`. `LongTurbo` uses 500 kHz bandwidth and cannot hear `LongFast` or `MediumFast`. Set the region first, then set the preset for your area from [Regional LoRa Settings]({{< relref "regional-lora-settings/index.md" >}}).
+{{< /notice >}}
+
 ## Channels
 
 Alongside the primary channel, Florida uses:
@@ -56,8 +60,8 @@ If you would like to help feed the map yourself, or are in an area with limited 
 If you would like to connect your nodes to the MQTT broker and provide telemetry to both the [Florida Mesh Map][MESHMAP] & [Florida Mesh Telemetry][MALLA], you will need to configure the following settings:
 
 {{< notice note >}}
-The Florida Mesh MQTT Server Primary purpose has been to provide data to help build and grow the Mesh across the state of Florida; hence this server from the start only allowed Uplinking
-(meaning comunication via this mqtt would not work). The data has been available to be viewed on both the [Florida Mesh Map](https://map.areyoumeshingwith.us) &
+The Florida Mesh MQTT Server Primary purpose has been to provide data to help build and grow the Mesh across the state of Florida; hence this server originally only allowed Uplinking
+(meaning communication via this MQTT would not work). Individual accounts now support both uplink and downlink, set per channel as listed below. The data has been available to be viewed on both the [Florida Mesh Map](https://map.areyoumeshingwith.us) &
 [Florida Mesh Telemetry](https://malla.areyoumeshingwith.us).
 
 Due to demand of users and need to be able to quickly identify and address issues, the Florida Mesh MQTT Server has moved to individual MQTT accounts rather than a singular shared credential.
@@ -95,7 +99,8 @@ Device:
 
 LoRa:
 
-- Presets: `LONG_FAST`[^presets]
+- Region: `United States`
+- Presets: `LONG_FAST`, or `MEDIUM_FAST` on the southeast coast[^presets]
 - Hop limit: `3`[^hops]
 - Ignore MQTT: `Unchecked`[^ignore-mqtt]
 - OK to MQTT: `Checked`[^ok-mqtt]
@@ -158,7 +163,7 @@ After configuring your device, you can verify that your telemetry is being prope
 [^hops]: Except in specific use cases *(user preference: but do not set to higher than 5)*.
 [^downlink]: If you wish to receive traffic from MQTT and not just send traffic to MQTT then you may enable with your individual MQTT account credentials.
 [^hubot]: Florida Mesh has a new requirement to [request an individual MQTT account]({{< relref "docs/general/mqtt-server/index.md" >}}) which allow both channel `uplink` & `downlink` ability.
-[^ignore-mqtt]: Can be Checked to stop rouge MQTT data from appearing on your node and hopping though. Consider unchecking if you uncheck `downlink`.
+[^ignore-mqtt]: Can be Checked to stop rogue MQTT data from appearing on your node and hopping through. Consider checking it if you uncheck `downlink`.
 [^ok-mqtt]: This gives permission to uplink your node to MQTT Servers. You will not appear on the Meshtastic Map if this is not enabled.
 
 [MESHMAP]: https://map.areyoumeshingwith.us "Florida Mesh Map"
