@@ -69,8 +69,6 @@ hb:
       service: github # github or gitlab.
       repo: flmesh/areyoumeshingwith.us
       branch: main
-  gallery:
-    thumbnail_size: "x640"
   google_fonts:
     families:
       - name: Ubuntu
