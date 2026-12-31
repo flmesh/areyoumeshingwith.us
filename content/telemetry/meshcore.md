@@ -8,7 +8,7 @@ date: 2025-02-27T23:16:40+00:00
 
 ## MeshCore Telemetry Tools
 
-- #### [MeshCore Analyzer](https://analyzer.mc.flmesh.us)
+- #### [MeshCore Analyzer](https://analyzer.areyoumeshingwith.us)
   Packet capture, decode, and per-node analytics, fed by observer nodes.
 
 - #### [MeshMapper](https://meshmapper.net)
