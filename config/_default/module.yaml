@@ -11,10 +11,6 @@ imports:
       - source: dist/fuse.mjs
         target: assets/mods/fuse/fuse.js
 
-  # gallery modules.
-  - path: github.com/hbstack/gallery
-  - path: github.com/hbstack/gallery/modules/breadcrumb
-
   # syntax highlighting, see https://hbstack.dev/en/docs/modules/syntax-highlighting/.
   # - path: github.com/hbstack/syntax-highlighting/styles/github-dark
 
