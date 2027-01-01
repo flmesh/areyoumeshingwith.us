@@ -29,7 +29,6 @@ override.tf.json
 # example: *tfplan*
 *tfplan*
 *.auto.tfvars
-.terraform.lock.hcl
 
 .hugo_build.lock
 hugo_stats.json

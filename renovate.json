@@ -1,7 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    ":gitSignOff",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "minimumReleaseAge": "3 days",
+  "automerge": false,
+  "platformAutomerge": false,
+  "dependencyDashboard": true,
+  "addLabels": [
+    "renovate"
   ],
   "packageRules": [
     {
@@ -12,8 +21,28 @@
         "indirect"
       ],
       "enabled": true
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "major-update"
+      ]
     }
   ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "automerge": false,
+    "minimumReleaseAge": "0 days",
+    "addLabels": [
+      "security"
+    ]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": false
+  },
   "customManagers": [
     {
       "customType": "regex",
