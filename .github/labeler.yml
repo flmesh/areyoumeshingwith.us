@@ -1,0 +1,28 @@
+terraform:
+  - changed-files:
+      - any-glob-to-any-file: 'terraform/**'
+
+github-actions:
+  - changed-files:
+      - any-glob-to-any-file: '.github/workflows/**'
+
+blog:
+  - changed-files:
+      - any-glob-to-any-file: 'content/blog/**'
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: 'content/docs/**'
+
+authors:
+  - changed-files:
+      - any-glob-to-any-file: 'content/authors/**'
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'go.mod'
+          - 'go.sum'
+          - 'package.json'
+          - 'package-lock.json'
+          - 'renovate.json'

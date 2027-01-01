@@ -1,0 +1,50 @@
+name: Terraform plan
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'terraform/**'
+      - '.terraform-version'
+      - '.github/workflows/terraform-plan.yml'
+      - '.github/workflows/terraform-apply.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'terraform/**'
+      - '.terraform-version'
+      - '.github/workflows/terraform-plan.yml'
+      - '.github/workflows/terraform-apply.yml'
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform-infrastructure
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: vars.TERRAFORM_ENABLED == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-latest
+    env:
+      TF_VAR_repository: ${{ github.server_url }}/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ugns/actions-configure-terraform-aws@5ea37f05a83d433157e2f5c883edaba337cc4ba1
+        with:
+          broker-role: ${{ vars.AWS_TERRAFORM_BROKER_PLAN_ROLE_ARN }}
+          state-role: ${{ vars.AWS_TERRAFORM_STATE_PLAN_ROLE_ARN }}
+          workload-role: ${{ vars.AWS_TERRAFORM_WORKLOAD_PLAN_ROLE_ARN }}
+          aws-region: us-east-1
+      - uses: ugns/reusable-workflows/actions/terraform-plan@17dd80c98124d3c536551a81d138563666f19105 # v0.3.0
+        with:
+          working-directory: terraform
+          backend-key: ${{ github.repository }}/terraform.tfstate
+          environment: terraform-deploy
+          publish-plan: ${{ github.event_name != 'pull_request' }}
+          plan-artifact-password: ${{ secrets.TERRAFORM_PLAN_ARTIFACT_PASSWORD }}

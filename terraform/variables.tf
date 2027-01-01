@@ -1,10 +1,5 @@
-variable "gh_action_role" {
-  description = "AWS IAM ARN for Terraform GitHub Actions"
-  type        = string
-}
-
 variable "repository" {
-  description = "Source respository"
+  description = "Source repository"
   type        = string
 }
 
@@ -22,4 +17,10 @@ variable "aliases" {
   description = "Additional aliases for Cloudfront"
   type        = list(string)
   default     = []
+}
+
+variable "aws_profile" {
+  description = "AWS CLI profile for workload access"
+  type        = string
+  default     = "terraform-workload"
 }
