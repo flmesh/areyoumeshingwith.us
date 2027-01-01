@@ -3,7 +3,7 @@ env:
   variables:
     # Application versions
     # renovate: datasource=github-releases depName=sass/dart-sass
-    DART_SASS_VERSION: 1.109.0
+    DART_SASS_VERSION: 2.3.0
     # renovate: datasource=golang-version depName=go
     GO_VERSION: 1.27.5
     # renovate: datasource=github-releases depName=gohugoio/hugo
