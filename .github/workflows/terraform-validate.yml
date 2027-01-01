@@ -19,6 +19,6 @@ permissions:
 
 jobs:
   validate:
-    uses: ugns/reusable-workflows/.github/workflows/terraform-validate.yml@de2969f975475c0011297ff6230e4489acab7a74 # v0.2.0
+    uses: ugns/reusable-workflows/.github/workflows/terraform-validate.yml@17dd80c98124d3c536551a81d138563666f19105 # v0.3.0
     with:
       working-directory: terraform
